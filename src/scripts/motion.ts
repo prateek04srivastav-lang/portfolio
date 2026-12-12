@@ -83,3 +83,83 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     }
   });
 });
+
+// ── "Designing for AI" story: play each scene as it scrolls into view ──
+const scenes = document.querySelectorAll<HTMLElement>('[data-scene]');
+if (scenes.length) {
+  const typeIn = (scene: HTMLElement) => {
+    scene.querySelectorAll<HTMLElement>('[data-type]').forEach((el) => {
+      const full = el.querySelector('.type__ghost')?.textContent ?? '';
+      const live = el.querySelector<HTMLElement>('.type__live');
+      if (!live) return;
+      el.classList.add('is-typing');
+      let i = 0;
+      setTimeout(() => {
+        const timer = setInterval(() => {
+          live.textContent = full.slice(0, ++i);
+          if (i >= full.length) {
+            clearInterval(timer);
+            el.classList.remove('is-typing');
+          }
+        }, 36);
+      }, 650);
+    });
+  };
+
+  const play = (scene: HTMLElement) => {
+    if (scene.classList.contains('is-play')) return;
+    scene.classList.add('is-play');
+    if (!reduceMotion) typeIn(scene);
+  };
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    scenes.forEach((scene) => {
+      scene.classList.add('is-play', 'is-static');
+    });
+  } else {
+    const playIO = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && (play(e.target as HTMLElement), playIO.unobserve(e.target))),
+      { threshold: 0.35 },
+    );
+    scenes.forEach((scene) => playIO.observe(scene));
+  }
+
+  // Sticky step index: highlight the scene in the middle of the screen and fill the rail.
+  const steps = document.querySelectorAll<HTMLAnchorElement>('[data-step]');
+  const rail = document.querySelector<HTMLElement>('.aistory__rail span');
+  if (steps.length && 'IntersectionObserver' in window) {
+    const stepIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const n = Number((e.target as HTMLElement).dataset.scene);
+          steps.forEach((a) => a.toggleAttribute('aria-current', Number(a.dataset.step) === n));
+          steps.forEach((a) => a.classList.toggle('is-done', Number(a.dataset.step) < n));
+          rail?.style.setProperty('--p', String((n - 1) / (steps.length - 1)));
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    scenes.forEach((scene) => stepIO.observe(scene));
+  }
+}
+
+// ── Light / dark mode toggle (the initial theme is set inline in Layout.astro) ──
+const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+if (themeBtn) {
+  const root = document.documentElement;
+  const sync = () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    themeBtn.setAttribute('aria-label', `Switch to ${next} mode`);
+  };
+  sync();
+  themeBtn.addEventListener('click', () => {
+    root.classList.add('theme-anim');
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch {}
+    sync();
+    setTimeout(() => root.classList.remove('theme-anim'), 500);
+  });
+}

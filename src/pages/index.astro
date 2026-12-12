@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Contact from '../components/Contact.astro';
 import Media from '../components/Media.astro';
 import Rich from '../components/Rich.astro';
+import AiStory from '../components/AiStory.astro';
 import { site, hero, experience, process, about, aiWorkflow } from '../data/site';
 import { projects, archive, prototypes } from '../data/projects';
 import { countPlaceholders } from '../scripts/rich';
@@ -13,7 +14,7 @@ const words = hero.lines.flatMap((line, l) =>
   line.split(' ').map((word) => ({ line: l, word: word.replace(/\*/g, ''), em: word.startsWith('*') })),
 );
 const fullHeadline = `${hero.lines.join(' ').replace(/\*/g, '')} ${hero.rotating.join(', ')}`;
-const marqueeItems = ['Enterprise SaaS', 'AI-powered products', 'Complex workflows', 'Dashboards', 'Design systems', 'Information architecture', 'Prototyping'];
+const marqueeItems = ['Enterprise SaaS', 'AI-powered products', 'Conversational AI', 'Agentic UX', 'Explainable AI', 'Complex workflows','Dashboards', 'Design systems', 'Information architecture', 'Prototyping'];
 
 const placeholderCount = countPlaceholders({ projects: projects.map(({ title, tagline, role, context, category }) => ({ title, tagline, role, context, category })), experience, aiWorkflow, site });
 ---
@@ -99,6 +100,9 @@ const placeholderCount = countPlaceholders({ projects: projects.map(({ title, ta
       </div>
     </div>
   </section>
+
+  <!-- ── Designing for AI (visual story) ───────────────── -->
+  <AiStory />
 
   <!-- ── Experience ───────────────────────────────────── -->
   <section id="experience" class="section theme-light" aria-labelledby="exp-title">

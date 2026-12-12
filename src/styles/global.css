@@ -498,7 +498,7 @@ mark.ph {
   position: relative;
   display: grid;
   max-width: 100%;
-  color: var(--lime);
+  color: var(--accent-text);
 }
 .rotator__word {
   grid-area: 1 / 1;
@@ -588,7 +588,7 @@ mark.ph {
 }
 .marquee__track span::after {
   content: '✦';
-  color: var(--lime);
+  color: var(--accent-text);
   font-size: 0.7em;
 }
 @keyframes marquee {
@@ -1416,7 +1416,7 @@ mark.ph {
   transition: transform 0.6s var(--ease);
 }
 .next-project:hover .next-project__title {
-  color: var(--lime);
+  color: var(--accent-text);
 }
 .next-project:hover .arrow {
   transform: translateX(16px);
@@ -1538,4 +1538,186 @@ mark.ph {
 }
 @media (max-width: 520px) {
   .ai-tools { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LIGHT / DARK MODE
+   <html data-theme="light|dark"> is set before paint (Layout.astro)
+   and switched by the toggle in the nav. Dark mode makes every
+   section dark; light mode makes every section light. Sections that
+   were already "theme-light" keep a slightly different shade so the
+   page keeps its rhythm.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --accent-text: var(--lime); /* lime is for text on dark only */
+}
+.theme-light {
+  --accent-text: #476e00;
+}
+
+/* Dark mode */
+html[data-theme='dark'] .theme-light {
+  --bg: var(--ink-2);
+  --fg: var(--paper);
+  --muted: var(--stone);
+  --line: rgba(242, 238, 230, 0.14);
+  --card: #222220;
+  --accent-text: var(--lime);
+  color-scheme: dark;
+}
+html[data-theme='dark'] .theme-light :focus-visible {
+  outline-color: var(--lime);
+}
+html[data-theme='dark'] .theme-light .media__tag {
+  color: var(--orange);
+}
+html[data-theme='dark'] .process__step--final,
+html[data-theme='dark'] .panel--accent {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+  --muted: var(--stone-dark);
+  --fg: var(--ink);
+}
+
+/* Light mode */
+html[data-theme='light'] {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: var(--stone-dark);
+  --line: rgba(18, 18, 17, 0.14);
+  --card: #fbf9f4;
+  --accent-text: #476e00;
+  color-scheme: light;
+}
+html[data-theme='light'] .theme-light {
+  --bg: var(--paper-2);
+  --card: #f7f4ed;
+}
+html[data-theme='light'] :focus-visible {
+  outline-color: var(--orange-ink);
+}
+html[data-theme='light'] .eyebrow::before {
+  background: var(--orange);
+}
+html[data-theme='light'] .media__tag {
+  color: var(--orange-ink);
+}
+html[data-theme='light'] .btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-theme='light'] .hero__glow {
+  background: radial-gradient(circle, rgba(180, 224, 58, 0.28), transparent 62%);
+}
+html[data-theme='light'] .nav__inner {
+  color: var(--ink);
+}
+html[data-theme='light'] .nav.is-scrolled {
+  background: rgba(242, 238, 230, 0.82);
+  border-color: rgba(18, 18, 17, 0.08);
+}
+html[data-theme='light'] .nav__links {
+  border-color: rgba(18, 18, 17, 0.12);
+  background: rgba(242, 238, 230, 0.6);
+}
+html[data-theme='light'] .nav__links a:hover,
+html[data-theme='light'] .nav__links a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-theme='light'] .avatar {
+  box-shadow: 0 0 0 2px rgba(18, 18, 17, 0.12);
+}
+
+/* Smooth colour change only while switching, never on page load */
+.theme-anim,
+.theme-anim *,
+.theme-anim *::before,
+.theme-anim *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease !important;
+}
+
+/* ── Toggle button ─────────────────────────────────────────── */
+.nav__inner > nav {
+  margin-left: auto;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 238, 230, 0.12);
+  background: rgba(18, 18, 17, 0.4);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease), background 0.3s;
+}
+.theme-toggle:hover {
+  transform: rotate(-20deg);
+  background: var(--lime);
+  color: var(--ink);
+}
+html[data-theme='light'] .theme-toggle {
+  border-color: rgba(18, 18, 17, 0.12);
+  background: rgba(242, 238, 230, 0.6);
+}
+html[data-theme='light'] .theme-toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease), opacity 0.3s;
+}
+/* Show the mode you would switch to: moon in light mode, sun in dark mode */
+.theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+}
+html[data-theme='light'] .theme-toggle__sun {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.6);
+}
+html[data-theme='light'] .theme-toggle__moon {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 560px) {
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+    margin-left: 6px;
+  }
+}
+
+/* ── Background motion: ambient glow + dot grid (scripts/ambient.ts) ── */
+.bg-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+/* Let the background show faintly through the alternate-shade sections too */
+html[data-theme] .theme-light {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
 }

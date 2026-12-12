@@ -33,7 +33,7 @@ export const hero = {
   eyebrow: 'Senior UI/UX & Product Designer',
   // The headline is split into lines; *word* = italic serif. The rotating words cycle in the last line.
   lines: ['Designing *clarity*', 'for complex'],
-  rotating: ['enterprise SaaS.', 'AI-powered products.', 'data-heavy dashboards.', 'design systems.'],
+  rotating: ['enterprise SaaS.', 'AI-powered products.', 'conversational AI.', 'agentic workflows.', 'data-heavy dashboards.', 'design systems.'],
   intro:
     'I turn dense business requirements and data-intensive workflows into interfaces people can understand, trust and act on — bridging user-centred design with technical feasibility.',
   stats: [
@@ -138,6 +138,61 @@ export const aiWorkflow = {
   ],
 };
 
+// "Designing for AI" story — five scenes, each a live mock UI. Keep captions short:
+// the visuals tell the story, the words only confirm it.
+export const aiStory = {
+  eyebrow: 'Designing for AI',
+  lead: 'How I design AI products, as one flow: ask, understand, trust, act, and scale.',
+  scenes: [
+    { verb: 'Ask', label: 'Conversational AI', caption: 'Plain language in. No query skills needed.' },
+    { verb: 'Understand', label: 'Data → insight', caption: 'Visible progress, then an answer people can read at a glance.' },
+    { verb: 'Trust', label: 'Explainable AI', caption: 'Sources, confidence and the “why”, right where they are needed.' },
+    { verb: 'Act', label: 'Agentic UX', caption: 'AI does the steps, and a person approves the result.' },
+    { verb: 'Scale', label: 'AI design system', caption: 'Reusable AI patterns, so every team ships them the same way.' },
+  ],
+
+  // The tech I work across, as the layers of an AI product (bottom to top: data → models → experience).
+  // status: 'now' = working on it now · 'next' = exploring. Change any item's status here.
+  stack: [
+    {
+      layer: 'Experience',
+      role: 'What people see and use',
+      items: [
+        { name: 'Conversational UI', status: 'now' },
+        { name: 'Agentic workflows', status: 'now' },
+        { name: 'Explainable AI', status: 'now' },
+        { name: 'AI design system', status: 'now' },
+        { name: 'Generative UI', status: 'next' },
+        { name: 'Voice & multimodal', status: 'next' },
+      ],
+    },
+    {
+      layer: 'Intelligence',
+      role: 'LLMs and AI models',
+      items: [
+        { name: 'LLMs · Claude, GPT, Gemini', status: 'now' },
+        { name: 'Prompt design', status: 'now' },
+        { name: 'RAG · answers with sources', status: 'now' },
+        { name: 'AI agents & tool use', status: 'now' },
+        { name: 'Model evaluation', status: 'next' },
+        { name: 'MCP', status: 'next' },
+      ],
+    },
+    {
+      layer: 'Data',
+      role: 'Where the answers come from',
+      items: [
+        { name: 'Data integration', status: 'now' },
+        { name: 'Data normalization', status: 'now' },
+        { name: 'Profiling & data quality', status: 'now' },
+        { name: 'PII & data governance', status: 'now' },
+        { name: 'Dashboards & data viz', status: 'now' },
+        { name: 'Vector search', status: 'next' },
+      ],
+    },
+  ],
+};
+
 export const about = {
   intro:
     'I’m Prateek, a Senior UI/UX and Product Designer who enjoys the hard problems: enterprise platforms, AI-driven analytics and workflows with lots of data and lots of edge cases.',
@@ -150,6 +205,10 @@ export const about = {
     {
       group: 'Product & UX',
       items: ['User research & interviews', 'Heuristic evaluation', 'A/B testing', 'Information architecture', 'User journeys & flows', 'Wireframing & prototyping'],
+    },
+    {
+      group: 'AI & data UX',
+      items: ['Conversational / LLM UX', 'Agentic workflows', 'Explainable AI & trust', 'Prompt & RAG interfaces', 'AI-powered dashboards', 'Data governance UX'],
     },
     {
       group: 'Systems & delivery',

@@ -1,0 +1,258 @@
+---
+// "Designing for AI" — a five-scene visual story. Each scene is a small, live mock UI
+// that animates when it scrolls into view. The words live in src/data/site.ts (aiStory).
+import { aiStory } from '../data/site';
+import '../styles/ai-story.css';
+const s = aiStory.scenes;
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+
+<section id="ai-story" class="section aistory" aria-labelledby="aistory-title">
+  <div class="aistory__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow" data-reveal>{aiStory.eyebrow}</p>
+        <h2 id="aistory-title" class="h-section" data-reveal style="margin-top:20px">
+          From a question<br />to a <em>trusted</em> action.
+        </h2>
+      </div>
+      <p class="lead" data-reveal>{aiStory.lead}</p>
+    </div>
+
+    <div class="aistory__body">
+      <!-- Sticky story index (desktop) -->
+      <ol class="aistory__steps" aria-label="Story steps">
+        {
+          s.map((scene, i) => (
+            <li>
+              <a href={`#scene-${i + 1}`} data-step={i + 1}>
+                <span class="aistory__num">{pad(i)}</span>
+                <span class="aistory__verb">{scene.verb}</span>
+                <span class="aistory__label">{scene.label}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li class="aistory__rail" aria-hidden="true"><span></span></li>
+      </ol>
+
+      <div class="aistory__scenes">
+        <!-- 01 · Ask -->
+        <article class="scene" id="scene-1" data-scene="1">
+          <header class="scene__meta">
+            <span class="aistory__num">01</span><span class="aistory__verb">{s[0].verb}</span><span class="aistory__label">{s[0].label}</span>
+          </header>
+          <div class="mock" aria-hidden="true">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Nexora · Assistant</span></div>
+            <div class="mock__body chat">
+              <div class="bubble bubble--ai a-up" style="--t:0.1s">
+                <span class="spark">✦</span> Hi! What would you like to explore today?
+              </div>
+              <div class="bubble bubble--user a-up" style="--t:0.5s">
+                <span class="type" data-type>
+                  <span class="type__ghost">Show revenue by region for last quarter</span><span class="type__live"></span>
+                </span>
+              </div>
+              <div class="suggest">
+                <span class="a-up" style="--t:2.3s">Top customers</span>
+                <span class="a-up" style="--t:2.45s">Data quality</span>
+                <span class="a-up" style="--t:2.6s">Flag PII</span>
+              </div>
+            </div>
+            <div class="mock__input">
+              <span>Ask anything about your data…</span>
+              <b class="send a-pulse" style="--t:2s">↑</b>
+            </div>
+          </div>
+          <p class="scene__caption">{s[0].caption}</p>
+        </article>
+
+        <!-- 02 · Insight -->
+        <article class="scene" id="scene-2" data-scene="2">
+          <header class="scene__meta">
+            <span class="aistory__num">02</span><span class="aistory__verb">{s[1].verb}</span><span class="aistory__label">{s[1].label}</span>
+          </header>
+          <div class="mock" aria-hidden="true">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Revenue by region · Q3</span></div>
+            <div class="mock__body">
+              <div class="status">
+                <span class="status__live a-out" style="--t:1.5s"><span class="dots"><i></i><i></i><i></i></span> Querying sales_db…</span>
+                <span class="status__done a-up" style="--t:1.6s"><b>✓</b> 12,480 rows · 0.8s</span>
+              </div>
+              <div class="chart">
+                {
+                  [
+                    { r: 'NA', h: 64 },
+                    { r: 'EU', h: 78 },
+                    { r: 'APAC', h: 96, hi: true },
+                    { r: 'LATAM', h: 40 },
+                    { r: 'MEA', h: 30 },
+                  ].map((b, i) => (
+                    <div class:list={['chart__col', { 'is-hi': b.hi }]}>
+                      <span class="chart__bar a-grow" style={`--h:${b.h}%;--t:${1.7 + i * 0.12}s`}></span>
+                      <span class="chart__label">{b.r}</span>
+                    </div>
+                  ))
+                }
+              </div>
+              <div class="insight a-up" style="--t:2.5s">
+                <span class="insight__icon">↗</span>
+                <div><b>APAC grew 18%</b> quarter on quarter<small>Auto-insight · highest growth region</small></div>
+              </div>
+            </div>
+          </div>
+          <p class="scene__caption">{s[1].caption}</p>
+        </article>
+
+        <!-- 03 · Trust -->
+        <article class="scene" id="scene-3" data-scene="3">
+          <header class="scene__meta">
+            <span class="aistory__num">03</span><span class="aistory__verb">{s[2].verb}</span><span class="aistory__label">{s[2].label}</span>
+          </header>
+          <div class="mock" aria-hidden="true">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Answer details</span></div>
+            <div class="mock__body trust">
+              <p class="trust__answer a-up" style="--t:0.1s"><span class="spark">✦</span> APAC grew <b>18%</b> quarter on quarter.</p>
+
+              <div class="trust__row a-up" style="--t:0.5s">
+                <span class="trust__k">Sources</span>
+                <span class="src">⛁ sales_db.orders</span><span class="src">⛁ crm.accounts</span>
+              </div>
+
+              <div class="trust__row a-up" style="--t:0.8s">
+                <span class="trust__k">Confidence</span>
+                <span class="meter"><span class="meter__fill a-fill" style="--w:92%;--t:1s"></span></span>
+                <b class="meter__val">92%</b>
+              </div>
+
+              <div class="why a-up" style="--t:1.4s">
+                <b>Why this answer?</b> Compared closed orders in Q3 vs Q2, excluding refunds.
+              </div>
+
+              <div class="pii a-up" style="--t:1.9s">
+                <span class="pii__col">customer_email</span>
+                <span class="pii__tag">PII</span>
+                <span class="toggle a-on" style="--t:2.4s"><i></i></span>
+                <span class="pii__state">Sensitive</span>
+              </div>
+            </div>
+          </div>
+          <p class="scene__caption">{s[2].caption}</p>
+        </article>
+
+        <!-- 04 · Act -->
+        <article class="scene" id="scene-4" data-scene="4">
+          <header class="scene__meta">
+            <span class="aistory__num">04</span><span class="aistory__verb">{s[3].verb}</span><span class="aistory__label">{s[3].label}</span>
+          </header>
+          <div class="mock" aria-hidden="true">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Agent · Build Q3 dashboard</span></div>
+            <div class="mock__body agent">
+              <ol class="tasks">
+                {
+                  ['Connect sales_db', 'Profile data quality', 'Flag 3 PII columns'].map((task, i) => (
+                    <li class="a-up" style={`--t:${0.2 + i * 0.45}s`}>
+                      <span class="tick a-pop" style={`--t:${0.55 + i * 0.45}s`}>✓</span>
+                      {task}
+                    </li>
+                  ))
+                }
+                <li class="a-up" style="--t:1.55s">
+                  <span class="tick-swap">
+                    <span class="spin a-out" style="--t:3s"></span>
+                    <span class="tick a-pop" style="--t:3.05s">✓</span>
+                  </span>
+                  Build dashboard (4 widgets)
+                </li>
+              </ol>
+              <div class="review a-up" style="--t:3.2s">
+                <span class="review__msg"><span class="spark">✦</span> Ready for your review</span>
+                <div class="review__actions">
+                  <span class="btn-mini btn-mini--primary a-pulse" style="--t:3.6s">Approve</span>
+                  <span class="btn-mini">Edit</span>
+                  <span class="btn-mini">↶ Undo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="scene__caption">{s[3].caption}</p>
+        </article>
+
+        <!-- 05 · System -->
+        <article class="scene" id="scene-5" data-scene="5">
+          <header class="scene__meta">
+            <span class="aistory__num">05</span><span class="aistory__verb">{s[4].verb}</span><span class="aistory__label">{s[4].label}</span>
+          </header>
+          <div class="mock" aria-hidden="true">
+            <div class="mock__bar"><i></i><i></i><i></i><span>AI components · v2.0</span></div>
+            <div class="mock__body kit">
+              <div class="kit__tile a-up" style="--t:0.1s">
+                <span class="bubble bubble--ai bubble--sm"><span class="spark">✦</span> Here’s what I found</span>
+                <code>Message</code>
+              </div>
+              <div class="kit__tile a-up" style="--t:0.25s">
+                <span class="dots dots--lg"><i></i><i></i><i></i></span>
+                <code>Thinking</code>
+              </div>
+              <div class="kit__tile a-up" style="--t:0.4s">
+                <span class="src">⛁ sales_db</span>
+                <code>Source chip</code>
+              </div>
+              <div class="kit__tile a-up" style="--t:0.55s">
+                <span class="badge">● 92% confident</span>
+                <code>Confidence</code>
+              </div>
+              <div class="kit__tile a-up" style="--t:0.7s">
+                <span class="fb"><span>👍</span><span>👎</span></span>
+                <code>Feedback</code>
+              </div>
+              <div class="kit__tile a-up" style="--t:0.85s">
+                <span class="btn-mini btn-mini--primary">Approve</span>
+                <code>Human check</code>
+              </div>
+            </div>
+          </div>
+          <p class="scene__caption">{s[4].caption}</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- The AI product stack I work across -->
+    <div class="stack" aria-labelledby="stack-title">
+      <div class="stack__head">
+        <h3 id="stack-title" class="stack__title" data-reveal>The AI stack <em>I work across.</em></h3>
+        <ul class="stack__legend" data-reveal aria-label="Legend">
+          <li><span class="dot dot--now"></span>Working on now</li>
+          <li><span class="dot dot--next"></span>Exploring</li>
+        </ul>
+      </div>
+
+      <ol class="stack__layers">
+        {
+          aiStory.stack.map((layer, i) => (
+            <li class="layer" data-reveal style={`--d:${i}`}>
+              <div class="layer__side">
+                <span class="layer__num">L{aiStory.stack.length - i}</span>
+                <div>
+                  <h4 class="layer__name">{layer.layer}</h4>
+                  <p class="layer__role">{layer.role}</p>
+                </div>
+              </div>
+              <ul class="layer__items">
+                {layer.items.map((item) => (
+                  <li class:list={['tech', `tech--${item.status}`]}>
+                    <span class:list={['dot', `dot--${item.status}`]} aria-hidden="true" />
+                    {item.name}
+                    <span class="visually-hidden">{item.status === 'now' ? '(working on now)' : '(exploring)'}</span>
+                  </li>
+                ))}
+              </ul>
+              {i < aiStory.stack.length - 1 && <span class="layer__flow" aria-hidden="true">↑</span>}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
